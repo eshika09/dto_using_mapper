@@ -25,6 +25,10 @@ public class User {
         this.status = status;
     }
 
+    public User() {
+
+    }
+
     public Long getId() {
         return id;
     }

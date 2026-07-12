@@ -24,8 +24,9 @@ public class UserService {
     public UserResponse getUserById(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        Contact contact= contactRepository.findById(id).orElseThrow(()->new RuntimeException("Contact not found"));
-        return userMapper.mapUserAndContactToUserResponse(user, contact); // ✅ Return mapped DTO
+        //Contact contact= contactRepository.findById(id).orElseThrow(()->new RuntimeException("Contact not found"));
+       //return userMapper.mapUserAndContactToUserResponse(user, contact); // ✅ Return mapped DTO
+        return userMapper.mapUsertoUserResponse(user);
     }
 
 

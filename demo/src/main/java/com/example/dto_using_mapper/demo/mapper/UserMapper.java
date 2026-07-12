@@ -12,12 +12,12 @@ import org.mapstruct.Named;
 
 public interface UserMapper {
     //just the user table
-//    @BeanMapping(ignoreByDefault = true)
-//    @Mapping(source = "username", target = "name")
-//  @Mapping(source = "dateofbirth", target = "dob")
-//    @Mapping(target = "password", ignore = true)
-//    @Mapping(source = "status", target = "status", defaultValue = "INACTIVE")
-//    UserResponse mapUsertoUserResponse (User user);
+    @BeanMapping(ignoreByDefault = true)
+  @Mapping(source = "username", target = "name")
+//@Mapping(source = "dateofbirth", target = "dob")
+//  @Mapping(target = "password", ignore = true)
+//@Mapping(source = "status", target = "status", defaultValue = "INACTIVE")
+    UserResponse mapUsertoUserResponse (User user);
 
     //mapping user as well as contact table
     @Mapping(source = "user.id", target = "id")
@@ -28,9 +28,9 @@ public interface UserMapper {
     @Mapping(source = "contact.mobileNumber", target = "mob", qualifiedByName = "maskPhone")
     @Mapping(source = "contact.email", target = "emailId")
     UserResponse mapUserAndContactToUserResponse(User user, Contact contact);
-
+////
     @Named("maskPhone")
     static String getPhoneNumber(String phone){
         return "****"+phone.substring(4);
-    }
+   }
 }
